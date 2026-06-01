@@ -60,6 +60,10 @@ pub struct MulticastMessageV2 {
     /// Whether this is an announcement (true) or a response (false).
     /// Other devices should only respond when this is true.
     pub announce: bool,
+
+    /// Whether this device supports QUIC transport.
+    #[serde(default)]
+    pub supports_quic: bool,
 }
 
 /// Register request DTO for v2.1 protocol.
