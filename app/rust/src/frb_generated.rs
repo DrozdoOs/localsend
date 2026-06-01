@@ -2456,6 +2456,8 @@ fn wire__crate__api__quic__quic_server_accept_impl(
             let api_server = <RustOpaqueMoi<
                 flutter_rust_bridge::for_generated::RustAutoOpaqueInner<RsQuicServer>,
             >>::sse_decode(&mut deserializer);
+            let api_server_alias = <String>::sse_decode(&mut deserializer);
+            let api_server_fingerprint = <String>::sse_decode(&mut deserializer);
             deserializer.end();
             move |context| async move {
                 transform_result_sse::<_, String>(
@@ -2479,8 +2481,12 @@ fn wire__crate__api__quic__quic_server_accept_impl(
                             }
                         }
                         let api_server_guard = api_server_guard.unwrap();
-                        let output_ok =
-                            crate::api::quic::quic_server_accept(&*api_server_guard).await?;
+                        let output_ok = crate::api::quic::quic_server_accept(
+                            &*api_server_guard,
+                            api_server_alias,
+                            api_server_fingerprint,
+                        )
+                        .await?;
                         Ok(output_ok)
                     })()
                     .await,
@@ -3614,6 +3620,15 @@ impl SseDecode for (Dart2RustStreamSink, Dart2RustStreamReceiver) {
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
         let mut var_field0 = <Dart2RustStreamSink>::sse_decode(deserializer);
         let mut var_field1 = <Dart2RustStreamReceiver>::sse_decode(deserializer);
+        return (var_field0, var_field1);
+    }
+}
+
+impl SseDecode for (RsQuicReceiveTransfer, String) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_field0 = <RsQuicReceiveTransfer>::sse_decode(deserializer);
+        let mut var_field1 = <String>::sse_decode(deserializer);
         return (var_field0, var_field1);
     }
 }
@@ -5481,6 +5496,14 @@ impl SseEncode for (Dart2RustStreamSink, Dart2RustStreamReceiver) {
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
         <Dart2RustStreamSink>::sse_encode(self.0, serializer);
         <Dart2RustStreamReceiver>::sse_encode(self.1, serializer);
+    }
+}
+
+impl SseEncode for (RsQuicReceiveTransfer, String) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <RsQuicReceiveTransfer>::sse_encode(self.0, serializer);
+        <String>::sse_encode(self.1, serializer);
     }
 }
 

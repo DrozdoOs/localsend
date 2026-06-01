@@ -437,6 +437,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  (RsQuicReceiveTransfer, String)
+  dco_decode_record_auto_owned_rust_opaque_flutter_rust_bridgefor_generated_rust_auto_opaque_inner_rs_quic_receive_transfer_string(
+    dynamic raw,
+  );
+
+  @protected
   (String, FileDto) dco_decode_record_string_file_dto(dynamic raw);
 
   @protected
@@ -887,6 +893,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   (Dart2RustStreamSink, Dart2RustStreamReceiver)
   sse_decode_record_auto_owned_rust_opaque_flutter_rust_bridgefor_generated_rust_auto_opaque_inner_dart_2_rust_stream_sink_auto_owned_rust_opaque_flutter_rust_bridgefor_generated_rust_auto_opaque_inner_dart_2_rust_stream_receiver(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  (RsQuicReceiveTransfer, String)
+  sse_decode_record_auto_owned_rust_opaque_flutter_rust_bridgefor_generated_rust_auto_opaque_inner_rs_quic_receive_transfer_string(
     SseDeserializer deserializer,
   );
 
@@ -1449,6 +1461,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void
   sse_encode_record_auto_owned_rust_opaque_flutter_rust_bridgefor_generated_rust_auto_opaque_inner_dart_2_rust_stream_sink_auto_owned_rust_opaque_flutter_rust_bridgefor_generated_rust_auto_opaque_inner_dart_2_rust_stream_receiver(
     (Dart2RustStreamSink, Dart2RustStreamReceiver) self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_record_auto_owned_rust_opaque_flutter_rust_bridgefor_generated_rust_auto_opaque_inner_rs_quic_receive_transfer_string(
+    (RsQuicReceiveTransfer, String) self,
     SseSerializer serializer,
   );
 

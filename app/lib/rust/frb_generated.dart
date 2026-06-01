@@ -298,8 +298,10 @@ abstract class RustLibApi extends BaseApi {
     required Dart2RustStreamReceiver data,
   });
 
-  Future<RsQuicReceiveTransfer> crateApiQuicQuicServerAccept({
+  Future<(RsQuicReceiveTransfer, String)> crateApiQuicQuicServerAccept({
     required RsQuicServer server,
+    required String serverAlias,
+    required String serverFingerprint,
   });
 
   Future<String> crateApiQuicQuicServerLocalAddr({
@@ -2041,8 +2043,10 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   );
 
   @override
-  Future<RsQuicReceiveTransfer> crateApiQuicQuicServerAccept({
+  Future<(RsQuicReceiveTransfer, String)> crateApiQuicQuicServerAccept({
     required RsQuicServer server,
+    required String serverAlias,
+    required String serverFingerprint,
   }) {
     return handler.executeNormal(
       NormalTask(
@@ -2052,6 +2056,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
             server,
             serializer,
           );
+          sse_encode_String(serverAlias, serializer);
+          sse_encode_String(serverFingerprint, serializer);
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
@@ -2060,11 +2066,12 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           );
         },
         codec: SseCodec(
-          decodeSuccessData: sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerRsQuicReceiveTransfer,
+          decodeSuccessData:
+              sse_decode_record_auto_owned_rust_opaque_flutter_rust_bridgefor_generated_rust_auto_opaque_inner_rs_quic_receive_transfer_string,
           decodeErrorData: sse_decode_String,
         ),
         constMeta: kCrateApiQuicQuicServerAcceptConstMeta,
-        argValues: [server],
+        argValues: [server, serverAlias, serverFingerprint],
         apiImpl: this,
       ),
     );
@@ -2072,7 +2079,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
   TaskConstMeta get kCrateApiQuicQuicServerAcceptConstMeta => const TaskConstMeta(
     debugName: 'quic_server_accept',
-    argNames: ['server'],
+    argNames: ['server', 'serverAlias', 'serverFingerprint'],
   );
 
   @override
@@ -3063,6 +3070,24 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerDart2RustStreamReceiver(
         arr[1],
       ),
+    );
+  }
+
+  @protected
+  (RsQuicReceiveTransfer, String)
+  dco_decode_record_auto_owned_rust_opaque_flutter_rust_bridgefor_generated_rust_auto_opaque_inner_rs_quic_receive_transfer_string(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 2) {
+      throw Exception('Expected 2 elements, got ${arr.length}');
+    }
+    return (
+      dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerRsQuicReceiveTransfer(
+        arr[0],
+      ),
+      dco_decode_String(arr[1]),
     );
   }
 
@@ -4226,6 +4251,19 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     var var_field1 = sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerDart2RustStreamReceiver(
       deserializer,
     );
+    return (var_field0, var_field1);
+  }
+
+  @protected
+  (RsQuicReceiveTransfer, String)
+  sse_decode_record_auto_owned_rust_opaque_flutter_rust_bridgefor_generated_rust_auto_opaque_inner_rs_quic_receive_transfer_string(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_field0 = sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerRsQuicReceiveTransfer(
+      deserializer,
+    );
+    var var_field1 = sse_decode_String(deserializer);
     return (var_field0, var_field1);
   }
 
@@ -5493,6 +5531,19 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       self.$2,
       serializer,
     );
+  }
+
+  @protected
+  void sse_encode_record_auto_owned_rust_opaque_flutter_rust_bridgefor_generated_rust_auto_opaque_inner_rs_quic_receive_transfer_string(
+    (RsQuicReceiveTransfer, String) self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerRsQuicReceiveTransfer(
+      self.$1,
+      serializer,
+    );
+    sse_encode_String(self.$2, serializer);
   }
 
   @protected
