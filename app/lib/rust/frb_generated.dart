@@ -72,7 +72,7 @@ class RustLib extends BaseEntrypoint<RustLibApi, RustLibApiImpl, RustLibWire> {
   String get codegenVersion => '2.11.1';
 
   @override
-  int get rustContentHash => -1715233582;
+  int get rustContentHash => -1784377169;
 
   static const kDefaultExternalLibraryLoaderConfig = ExternalLibraryLoaderConfig(
     stem: 'rust_lib_localsend_app',
@@ -283,27 +283,48 @@ abstract class RustLibApi extends BaseApi {
     required String filesJson,
   });
 
+  Future<String> crateApiQuicQuicReceiveFileFinish({
+    required RsQuicReceiveTransfer transfer,
+  });
+
   Future<String> crateApiQuicQuicReceiveFileList({
     required RsQuicReceiveTransfer transfer,
   });
 
-  Future<String> crateApiQuicQuicReceiveFileToPath({
+  Future<String> crateApiQuicQuicReceiveFileReadChunk({
+    required RsQuicReceiveTransfer transfer,
+    required BigInt maxBytes,
+  });
+
+  Future<String> crateApiQuicQuicReceiveFileStart({
     required RsQuicReceiveTransfer transfer,
     required String outputPath,
   });
 
-  Future<void> crateApiQuicQuicSendFileMmap({
+  Future<void> crateApiQuicQuicSendFileFinish({
+    required RsQuicSendTransfer transfer,
+  });
+
+  Future<String> crateApiQuicQuicSendFileMmapChunk({
+    required RsQuicSendTransfer transfer,
+  });
+
+  Future<String> crateApiQuicQuicSendFileMmapStart({
     required RsQuicSendTransfer transfer,
     required String filePath,
     required String fileId,
     required String token,
   });
 
-  Future<void> crateApiQuicQuicSendFileStream({
+  Future<void> crateApiQuicQuicSendFileStart({
     required RsQuicSendTransfer transfer,
     required String fileId,
     required String token,
-    required Dart2RustStreamReceiver data,
+  });
+
+  Future<void> crateApiQuicQuicSendFileWriteChunk({
+    required RsQuicSendTransfer transfer,
+    required List<int> data,
   });
 
   Future<(RsQuicReceiveTransfer, String)> crateApiQuicQuicServerAccept({
@@ -320,10 +341,6 @@ abstract class RustLibApi extends BaseApi {
     required int port,
     required String certPem,
     required String keyPem,
-  });
-
-  Future<String> crateApiQuicQuicWaitFileAck({
-    required RsQuicSendTransfer transfer,
   });
 
   Future<void> crateApiCryptoVerifyCert({
@@ -1964,7 +1981,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   );
 
   @override
-  Future<String> crateApiQuicQuicReceiveFileList({
+  Future<String> crateApiQuicQuicReceiveFileFinish({
     required RsQuicReceiveTransfer transfer,
   }) {
     return handler.executeNormal(
@@ -1986,6 +2003,41 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           decodeSuccessData: sse_decode_String,
           decodeErrorData: sse_decode_String,
         ),
+        constMeta: kCrateApiQuicQuicReceiveFileFinishConstMeta,
+        argValues: [transfer],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiQuicQuicReceiveFileFinishConstMeta => const TaskConstMeta(
+    debugName: 'quic_receive_file_finish',
+    argNames: ['transfer'],
+  );
+
+  @override
+  Future<String> crateApiQuicQuicReceiveFileList({
+    required RsQuicReceiveTransfer transfer,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerRsQuicReceiveTransfer(
+            transfer,
+            serializer,
+          );
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 41,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_String,
+          decodeErrorData: sse_decode_String,
+        ),
         constMeta: kCrateApiQuicQuicReceiveFileListConstMeta,
         argValues: [transfer],
         apiImpl: this,
@@ -1999,7 +2051,44 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   );
 
   @override
-  Future<String> crateApiQuicQuicReceiveFileToPath({
+  Future<String> crateApiQuicQuicReceiveFileReadChunk({
+    required RsQuicReceiveTransfer transfer,
+    required BigInt maxBytes,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerRsQuicReceiveTransfer(
+            transfer,
+            serializer,
+          );
+          sse_encode_u_64(maxBytes, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 42,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_String,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kCrateApiQuicQuicReceiveFileReadChunkConstMeta,
+        argValues: [transfer, maxBytes],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiQuicQuicReceiveFileReadChunkConstMeta => const TaskConstMeta(
+    debugName: 'quic_receive_file_read_chunk',
+    argNames: ['transfer', 'maxBytes'],
+  );
+
+  @override
+  Future<String> crateApiQuicQuicReceiveFileStart({
     required RsQuicReceiveTransfer transfer,
     required String outputPath,
   }) {
@@ -2015,7 +2104,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 41,
+            funcId: 43,
             port: port_,
           );
         },
@@ -2023,20 +2112,90 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           decodeSuccessData: sse_decode_String,
           decodeErrorData: sse_decode_String,
         ),
-        constMeta: kCrateApiQuicQuicReceiveFileToPathConstMeta,
+        constMeta: kCrateApiQuicQuicReceiveFileStartConstMeta,
         argValues: [transfer, outputPath],
         apiImpl: this,
       ),
     );
   }
 
-  TaskConstMeta get kCrateApiQuicQuicReceiveFileToPathConstMeta => const TaskConstMeta(
-    debugName: 'quic_receive_file_to_path',
+  TaskConstMeta get kCrateApiQuicQuicReceiveFileStartConstMeta => const TaskConstMeta(
+    debugName: 'quic_receive_file_start',
     argNames: ['transfer', 'outputPath'],
   );
 
   @override
-  Future<void> crateApiQuicQuicSendFileMmap({
+  Future<void> crateApiQuicQuicSendFileFinish({
+    required RsQuicSendTransfer transfer,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerRsQuicSendTransfer(
+            transfer,
+            serializer,
+          );
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 44,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_unit,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kCrateApiQuicQuicSendFileFinishConstMeta,
+        argValues: [transfer],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiQuicQuicSendFileFinishConstMeta => const TaskConstMeta(
+    debugName: 'quic_send_file_finish',
+    argNames: ['transfer'],
+  );
+
+  @override
+  Future<String> crateApiQuicQuicSendFileMmapChunk({
+    required RsQuicSendTransfer transfer,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerRsQuicSendTransfer(
+            transfer,
+            serializer,
+          );
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 45,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_String,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kCrateApiQuicQuicSendFileMmapChunkConstMeta,
+        argValues: [transfer],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiQuicQuicSendFileMmapChunkConstMeta => const TaskConstMeta(
+    debugName: 'quic_send_file_mmap_chunk',
+    argNames: ['transfer'],
+  );
+
+  @override
+  Future<String> crateApiQuicQuicSendFileMmapStart({
     required RsQuicSendTransfer transfer,
     required String filePath,
     required String fileId,
@@ -2056,32 +2215,31 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 42,
+            funcId: 46,
             port: port_,
           );
         },
         codec: SseCodec(
-          decodeSuccessData: sse_decode_unit,
+          decodeSuccessData: sse_decode_String,
           decodeErrorData: sse_decode_String,
         ),
-        constMeta: kCrateApiQuicQuicSendFileMmapConstMeta,
+        constMeta: kCrateApiQuicQuicSendFileMmapStartConstMeta,
         argValues: [transfer, filePath, fileId, token],
         apiImpl: this,
       ),
     );
   }
 
-  TaskConstMeta get kCrateApiQuicQuicSendFileMmapConstMeta => const TaskConstMeta(
-    debugName: 'quic_send_file_mmap',
+  TaskConstMeta get kCrateApiQuicQuicSendFileMmapStartConstMeta => const TaskConstMeta(
+    debugName: 'quic_send_file_mmap_start',
     argNames: ['transfer', 'filePath', 'fileId', 'token'],
   );
 
   @override
-  Future<void> crateApiQuicQuicSendFileStream({
+  Future<void> crateApiQuicQuicSendFileStart({
     required RsQuicSendTransfer transfer,
     required String fileId,
     required String token,
-    required Dart2RustStreamReceiver data,
   }) {
     return handler.executeNormal(
       NormalTask(
@@ -2093,14 +2251,10 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           );
           sse_encode_String(fileId, serializer);
           sse_encode_String(token, serializer);
-          sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerDart2RustStreamReceiver(
-            data,
-            serializer,
-          );
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 43,
+            funcId: 47,
             port: port_,
           );
         },
@@ -2108,16 +2262,53 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           decodeSuccessData: sse_decode_unit,
           decodeErrorData: sse_decode_String,
         ),
-        constMeta: kCrateApiQuicQuicSendFileStreamConstMeta,
-        argValues: [transfer, fileId, token, data],
+        constMeta: kCrateApiQuicQuicSendFileStartConstMeta,
+        argValues: [transfer, fileId, token],
         apiImpl: this,
       ),
     );
   }
 
-  TaskConstMeta get kCrateApiQuicQuicSendFileStreamConstMeta => const TaskConstMeta(
-    debugName: 'quic_send_file_stream',
-    argNames: ['transfer', 'fileId', 'token', 'data'],
+  TaskConstMeta get kCrateApiQuicQuicSendFileStartConstMeta => const TaskConstMeta(
+    debugName: 'quic_send_file_start',
+    argNames: ['transfer', 'fileId', 'token'],
+  );
+
+  @override
+  Future<void> crateApiQuicQuicSendFileWriteChunk({
+    required RsQuicSendTransfer transfer,
+    required List<int> data,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerRsQuicSendTransfer(
+            transfer,
+            serializer,
+          );
+          sse_encode_list_prim_u_8_loose(data, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 48,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_unit,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kCrateApiQuicQuicSendFileWriteChunkConstMeta,
+        argValues: [transfer, data],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiQuicQuicSendFileWriteChunkConstMeta => const TaskConstMeta(
+    debugName: 'quic_send_file_write_chunk',
+    argNames: ['transfer', 'data'],
   );
 
   @override
@@ -2139,7 +2330,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 44,
+            funcId: 49,
             port: port_,
           );
         },
@@ -2175,7 +2366,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 45,
+            funcId: 50,
             port: port_,
           );
         },
@@ -2211,7 +2402,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 46,
+            funcId: 51,
             port: port_,
           );
         },
@@ -2232,41 +2423,6 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   );
 
   @override
-  Future<String> crateApiQuicQuicWaitFileAck({
-    required RsQuicSendTransfer transfer,
-  }) {
-    return handler.executeNormal(
-      NormalTask(
-        callFfi: (port_) {
-          final serializer = SseSerializer(generalizedFrbRustBinding);
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerRsQuicSendTransfer(
-            transfer,
-            serializer,
-          );
-          pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 47,
-            port: port_,
-          );
-        },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_String,
-          decodeErrorData: sse_decode_String,
-        ),
-        constMeta: kCrateApiQuicQuicWaitFileAckConstMeta,
-        argValues: [transfer],
-        apiImpl: this,
-      ),
-    );
-  }
-
-  TaskConstMeta get kCrateApiQuicQuicWaitFileAckConstMeta => const TaskConstMeta(
-    debugName: 'quic_wait_file_ack',
-    argNames: ['transfer'],
-  );
-
-  @override
   Future<void> crateApiCryptoVerifyCert({
     required String cert,
     required String publicKey,
@@ -2280,7 +2436,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 48,
+            funcId: 52,
             port: port_,
           );
         },
