@@ -72,7 +72,7 @@ class RustLib extends BaseEntrypoint<RustLibApi, RustLibApiImpl, RustLibWire> {
   String get codegenVersion => '2.11.1';
 
   @override
-  int get rustContentHash => -18122502;
+  int get rustContentHash => -1520054941;
 
   static const kDefaultExternalLibraryLoaderConfig = ExternalLibraryLoaderConfig(
     stem: 'rust_lib_localsend_app',
@@ -291,22 +291,13 @@ abstract class RustLibApi extends BaseApi {
     required String filesJson,
   });
 
-  Future<String> crateApiQuicQuicReceiveFileFinish({
+  Future<String> crateApiQuicQuicReceiveFileFull({
     required RsQuicReceiveTransfer transfer,
+    required String outputPath,
   });
 
   Future<String> crateApiQuicQuicReceiveFileList({
     required RsQuicReceiveTransfer transfer,
-  });
-
-  Future<String> crateApiQuicQuicReceiveFileReadChunk({
-    required RsQuicReceiveTransfer transfer,
-    required BigInt maxBytes,
-  });
-
-  Future<String> crateApiQuicQuicReceiveFileStart({
-    required RsQuicReceiveTransfer transfer,
-    required String outputPath,
   });
 
   Future<String> crateApiQuicQuicReceiveFilesParallel({
@@ -2065,8 +2056,9 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   );
 
   @override
-  Future<String> crateApiQuicQuicReceiveFileFinish({
+  Future<String> crateApiQuicQuicReceiveFileFull({
     required RsQuicReceiveTransfer transfer,
+    required String outputPath,
   }) {
     return handler.executeNormal(
       NormalTask(
@@ -2076,6 +2068,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
             transfer,
             serializer,
           );
+          sse_encode_String(outputPath, serializer);
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
@@ -2087,16 +2080,16 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           decodeSuccessData: sse_decode_String,
           decodeErrorData: sse_decode_String,
         ),
-        constMeta: kCrateApiQuicQuicReceiveFileFinishConstMeta,
-        argValues: [transfer],
+        constMeta: kCrateApiQuicQuicReceiveFileFullConstMeta,
+        argValues: [transfer, outputPath],
         apiImpl: this,
       ),
     );
   }
 
-  TaskConstMeta get kCrateApiQuicQuicReceiveFileFinishConstMeta => const TaskConstMeta(
-    debugName: 'quic_receive_file_finish',
-    argNames: ['transfer'],
+  TaskConstMeta get kCrateApiQuicQuicReceiveFileFullConstMeta => const TaskConstMeta(
+    debugName: 'quic_receive_file_full',
+    argNames: ['transfer', 'outputPath'],
   );
 
   @override
@@ -2135,80 +2128,6 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   );
 
   @override
-  Future<String> crateApiQuicQuicReceiveFileReadChunk({
-    required RsQuicReceiveTransfer transfer,
-    required BigInt maxBytes,
-  }) {
-    return handler.executeNormal(
-      NormalTask(
-        callFfi: (port_) {
-          final serializer = SseSerializer(generalizedFrbRustBinding);
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerRsQuicReceiveTransfer(
-            transfer,
-            serializer,
-          );
-          sse_encode_u_64(maxBytes, serializer);
-          pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 44,
-            port: port_,
-          );
-        },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_String,
-          decodeErrorData: sse_decode_String,
-        ),
-        constMeta: kCrateApiQuicQuicReceiveFileReadChunkConstMeta,
-        argValues: [transfer, maxBytes],
-        apiImpl: this,
-      ),
-    );
-  }
-
-  TaskConstMeta get kCrateApiQuicQuicReceiveFileReadChunkConstMeta => const TaskConstMeta(
-    debugName: 'quic_receive_file_read_chunk',
-    argNames: ['transfer', 'maxBytes'],
-  );
-
-  @override
-  Future<String> crateApiQuicQuicReceiveFileStart({
-    required RsQuicReceiveTransfer transfer,
-    required String outputPath,
-  }) {
-    return handler.executeNormal(
-      NormalTask(
-        callFfi: (port_) {
-          final serializer = SseSerializer(generalizedFrbRustBinding);
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerRsQuicReceiveTransfer(
-            transfer,
-            serializer,
-          );
-          sse_encode_String(outputPath, serializer);
-          pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 45,
-            port: port_,
-          );
-        },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_String,
-          decodeErrorData: sse_decode_String,
-        ),
-        constMeta: kCrateApiQuicQuicReceiveFileStartConstMeta,
-        argValues: [transfer, outputPath],
-        apiImpl: this,
-      ),
-    );
-  }
-
-  TaskConstMeta get kCrateApiQuicQuicReceiveFileStartConstMeta => const TaskConstMeta(
-    debugName: 'quic_receive_file_start',
-    argNames: ['transfer', 'outputPath'],
-  );
-
-  @override
   Future<String> crateApiQuicQuicReceiveFilesParallel({
     required RsQuicReceiveTransfer transfer,
     required String filesJson,
@@ -2225,7 +2144,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 46,
+            funcId: 44,
             port: port_,
           );
         },
@@ -2260,7 +2179,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 47,
+            funcId: 45,
             port: port_,
           );
         },
@@ -2301,7 +2220,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 48,
+            funcId: 46,
             port: port_,
           );
         },
@@ -2340,7 +2259,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 49,
+            funcId: 47,
             port: port_,
           );
         },
@@ -2377,7 +2296,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 50,
+            funcId: 48,
             port: port_,
           );
         },
@@ -2414,7 +2333,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 51,
+            funcId: 49,
             port: port_,
           );
         },
@@ -2453,7 +2372,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 52,
+            funcId: 50,
             port: port_,
           );
         },
@@ -2489,7 +2408,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 53,
+            funcId: 51,
             port: port_,
           );
         },
@@ -2525,7 +2444,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 54,
+            funcId: 52,
             port: port_,
           );
         },
@@ -2559,7 +2478,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 55,
+            funcId: 53,
             port: port_,
           );
         },
